@@ -75,6 +75,7 @@ end
 
 %% plot
 if isgraphics(subAxis)
+    h_currentFig = gcf;
     figure(ancestor(subAxis, 'Figure', 'toplevel')); % make subAxis's parent figure the current figure, if subAxis has a parent below root level
     subplot(subAxis); % set subAxis as current axis
 
@@ -121,6 +122,10 @@ if isgraphics(subAxis)
     plot(tAxis/data.params.sr,data.ost_stat);
     ylim([0 max(data.ost_stat + 2)]);
 
+    % restore original figure as current figure
+    if ishandle(h_currentFig)
+        figure(h_currentFig); 
+    end
 end % of subplot conditional
 
 end % of function
